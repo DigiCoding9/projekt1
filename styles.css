@@ -67,6 +67,95 @@ body {
 
 .hero__route { margin: 10px 0 0; font-size: 0.95rem; opacity: 0.9; }
 
+/* ---------- Header-Animationen ---------- */
+.hero { padding-bottom: 104px; }
+
+.hero__flag {
+  animation: flag-breathe 9s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes flag-breathe {
+  0%, 100% { opacity: 0.12; transform: scale(1) rotate(0deg); }
+  50%      { opacity: 0.22; transform: scale(1.06) rotate(-1deg); }
+}
+
+/* Lichtschimmer, der langsam über den Header wandert */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -60%;
+  width: 50%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.10), transparent);
+  animation: shine 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shine {
+  0%, 30% { left: -60%; }
+  70%, 100% { left: 120%; }
+}
+
+.hero__kicker, .hero h1, .hero__route {
+  opacity: 0;
+  animation: fade-up 0.8s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+.hero__kicker { animation-delay: 0.1s; }
+.hero h1      { animation-delay: 0.3s; }
+.hero__route  { animation-delay: 0.55s; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.skyline {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100%, 720px);
+  height: 92px;
+  fill: rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+.skyline__line { stroke: rgba(255, 255, 255, 0.28); stroke-width: 2.5; fill: none; }
+.skyline__thin { stroke-width: 1.2; }
+.skyline__clock { fill: #FFD5DB; animation: clock-glow 3s ease-in-out infinite; }
+@keyframes clock-glow {
+  0%, 100% { fill: rgba(255, 213, 219, 0.5); }
+  50%      { fill: rgba(255, 240, 200, 1); }
+}
+.skyline__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 40s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.bus {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 54px;
+  height: auto;
+  animation: drive 16s linear infinite, bounce 0.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+@keyframes drive {
+  from { transform: translateX(-70px); }
+  to   { transform: translateX(calc(100vw + 20px)); }
+}
+@keyframes bounce {
+  from { margin-bottom: 0; }
+  to   { margin-bottom: 1.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__flag, .hero::after, .skyline__eye, .skyline__clock, .bus { animation: none; }
+  .hero__kicker, .hero h1, .hero__route { animation: none; opacity: 1; }
+  .bus { transform: translateX(16px); }
+}
+
 /* ---------- Fortschritt ---------- */
 .progress {
   position: sticky;
