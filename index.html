@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#012169">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>London Fotospaziergang</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__flag" aria-hidden="true"></div>
+    <div class="hero__content">
+      <p class="hero__kicker">Fotospaziergang · ca. 4 Stunden</p>
+      <h1>London in Bildern</h1>
+      <p class="hero__route">Victoria Station → Tower Bridge · ca. 10 km zu Fuß</p>
+    </div>
+  </header>
+
+  <section class="progress" aria-live="polite">
+    <div class="progress__text">
+      <span id="progress-count">0 / 0</span> Spots fotografiert
+    </div>
+    <div class="progress__bar"><div class="progress__fill" id="progress-fill"></div></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tabs__btn is-active" role="tab" aria-selected="true" data-view="list">Liste</button>
+    <button class="tabs__btn" role="tab" aria-selected="false" data-view="map">Karte</button>
+  </nav>
+
+  <main class="layout">
+    <section class="view view--list is-active" id="view-list">
+      <ol class="spots" id="spots"></ol>
+
+      <div class="actions">
+        <a class="btn btn--red" id="open-gmaps" target="_blank" rel="noopener">Ganze Route in Google Maps öffnen</a>
+        <button class="btn btn--ghost" id="reset">Häkchen zurücksetzen</button>
+      </div>
+    </section>
+
+    <section class="view view--map" id="view-map">
+      <div id="map" class="map"></div>
+      <div id="map-fallback" class="map-fallback" hidden>
+        <h2>Karte nicht verfügbar</h2>
+        <p>Für die eingebettete Google Map wird ein API-Key benötigt. Trage ihn in <code>config.js</code> ein
+          oder rufe die Seite einmalig mit <code>?key=DEIN_KEY</code> auf (der Key wird dann lokal im Browser gespeichert).</p>
+        <p>Die Route kannst du trotzdem direkt in Google Maps öffnen:</p>
+        <a class="btn btn--red" id="open-gmaps-fallback" target="_blank" rel="noopener">Route in Google Maps öffnen</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Zeiten sind Richtwerte inkl. Fotostopps. Mind the gap! 🇬🇧
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="spots.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

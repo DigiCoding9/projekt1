@@ -1,0 +1,270 @@
+:root {
+  --navy: #012169;
+  --navy-dark: #00143f;
+  --red: #C8102E;
+  --white: #FFFFFF;
+  --paper: #F4F5F9;
+  --ink: #1A1F36;
+  --muted: #5B6280;
+  --radius: 14px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: var(--safe-bottom);
+}
+
+/* ---------- Header ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--white);
+  padding: calc(28px + var(--safe-top)) 20px 26px;
+  border-bottom: 6px solid var(--red);
+}
+
+/* Stilisierte Union-Jack-Andeutung */
+.hero__flag {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background:
+    linear-gradient(90deg, transparent 46%, var(--red) 46%, var(--red) 54%, transparent 54%),
+    linear-gradient(0deg, transparent 40%, var(--red) 40%, var(--red) 60%, transparent 60%),
+    linear-gradient(90deg, transparent 42%, var(--white) 42%, var(--white) 58%, transparent 58%),
+    linear-gradient(0deg, transparent 33%, var(--white) 33%, var(--white) 67%, transparent 67%),
+    linear-gradient(33deg, transparent 47%, var(--white) 47%, var(--white) 53%, transparent 53%),
+    linear-gradient(-33deg, transparent 47%, var(--white) 47%, var(--white) 53%, transparent 53%);
+}
+
+.hero__content { position: relative; max-width: 1100px; margin: 0 auto; }
+
+.hero__kicker {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #FFD5DB;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1.05;
+}
+
+.hero__route { margin: 10px 0 0; font-size: 0.95rem; opacity: 0.9; }
+
+/* ---------- Fortschritt ---------- */
+.progress {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--white);
+  padding: 12px 20px;
+  box-shadow: 0 2px 10px rgba(1, 33, 105, 0.08);
+}
+.progress__text { font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; max-width: 1100px; margin-inline: auto; }
+.progress__text span { font-weight: 800; color: var(--navy); }
+.progress__bar {
+  height: 8px;
+  border-radius: 99px;
+  background: #E3E6EF;
+  overflow: hidden;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.progress__fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--red), var(--navy));
+  transition: width 0.35s ease;
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px 0;
+}
+.tabs__btn {
+  flex: 1;
+  border: 2px solid var(--navy);
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+  padding: 10px;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.tabs__btn.is-active { background: var(--navy); color: var(--white); }
+
+/* ---------- Layout ---------- */
+.layout { padding: 12px 16px 24px; max-width: 1100px; margin: 0 auto; }
+.view { display: none; }
+.view.is-active { display: block; }
+
+/* ---------- Liste ---------- */
+.spots { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+
+.spot {
+  display: flex;
+  gap: 14px;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 14px;
+  border-left: 5px solid var(--red);
+  box-shadow: 0 1px 4px rgba(1, 33, 105, 0.08);
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.spot.is-done { border-left-color: var(--navy); opacity: 0.7; }
+.spot.is-done h3 { text-decoration: line-through; text-decoration-color: var(--red); }
+
+.spot__check { position: relative; flex: 0 0 auto; cursor: pointer; }
+.spot__check input {
+  position: absolute;
+  opacity: 0;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  cursor: pointer;
+}
+.spot__box {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--red);
+  color: var(--red);
+  font-weight: 800;
+  background: var(--white);
+  transition: all 0.2s;
+}
+.spot__check input:checked + .spot__box {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: transparent;
+  position: relative;
+}
+.spot__check input:checked + .spot__box::after {
+  content: "✓";
+  position: absolute;
+  color: var(--white);
+  font-size: 1.4rem;
+}
+.spot__check input:focus-visible + .spot__box { outline: 3px solid #7FA3FF; outline-offset: 2px; }
+
+.spot__body { flex: 1; min-width: 0; }
+.spot__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.spot__head h3 { margin: 0; font-size: 1.02rem; color: var(--navy); }
+.spot__time {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--red);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.spot__tip { margin: 6px 0 8px; font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
+.spot__links { display: flex; gap: 16px; }
+.link {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 3px;
+}
+
+/* ---------- Buttons ---------- */
+.actions { display: grid; gap: 10px; margin-top: 18px; }
+.btn {
+  display: block;
+  text-align: center;
+  font: inherit;
+  font-weight: 700;
+  padding: 14px;
+  border-radius: 99px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn--red { background: var(--red); color: var(--white); border: 0; }
+.btn--ghost { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+
+/* ---------- Karte ---------- */
+.map {
+  width: 100%;
+  height: calc(100vh - 210px);
+  height: calc(100dvh - 210px);
+  min-height: 360px;
+  border-radius: var(--radius);
+  border: 3px solid var(--navy);
+  overflow: hidden;
+}
+.map-fallback {
+  background: var(--white);
+  border-radius: var(--radius);
+  border-top: 6px solid var(--red);
+  padding: 20px;
+}
+.map-fallback h2 { margin-top: 0; color: var(--navy); }
+.map-fallback code { background: #E9ECF5; padding: 1px 5px; border-radius: 4px; }
+
+.info { max-width: 240px; font-family: inherit; }
+.info strong { color: var(--navy); }
+.info p { margin: 6px 0 10px; font-size: 0.85rem; color: var(--muted); }
+.info__btn {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--red);
+  color: var(--white);
+  border: 0;
+  border-radius: 99px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--white);
+  background: var(--navy);
+  padding: 16px 20px calc(16px + var(--safe-bottom));
+  border-top: 6px solid var(--red);
+}
+
+/* ---------- Desktop: Liste + Karte nebeneinander ---------- */
+@media (min-width: 900px) {
+  .tabs { display: none; }
+  .layout {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .view { display: block; }
+  .view--map { position: sticky; top: 70px; }
+  .map { height: calc(100vh - 100px); }
+}
