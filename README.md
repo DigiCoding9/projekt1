@@ -6,6 +6,7 @@ Mobile Website für einen ca. 4-stündigen Foto-Spaziergang durch London – von
 
 - 15 Fotospots als Liste mit Checkboxen (Fortschritt wird im Browser gespeichert)
 - Google Map mit allen Spots und der Fußgänger-Route
+- Beispielfoto je Spot (Wikimedia Commons) zum Wiedererkennen vor Ort – auch im Karten-Popup
 - Fortschrittsbalken, Fototipps und Richtzeiten je Spot
 - „Navigation“-Link pro Spot und Gesamtroute in der Google-Maps-App
 - Design in den britischen Farben (Navy, Rot, Weiß); mobil mit Tabs, am Desktop Liste und Karte nebeneinander

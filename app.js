@@ -29,6 +29,74 @@
     return "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + encodeURIComponent(coord(s));
   }
 
+  // ---------- Beispielfotos (Wikimedia Commons / Wikipedia) ----------
+  var PHOTO_CACHE_KEY = "london-photo-walk-photos-v1";
+  var photoCache = {};
+  try { photoCache = JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY)) || {}; } catch (e) { /* ignore */ }
+
+  function commonsPath(file) { return encodeURIComponent(file.replace(/ /g, "_")); }
+
+  // Liefert {src, href} über den Callback, oder null wenn kein Bild verfügbar ist.
+  function getPhoto(s, cb) {
+    var p = s.photo;
+    if (!p) return cb(null);
+    if (p.file) {
+      return cb({
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/" + commonsPath(p.file) + "?width=640",
+        href: "https://commons.wikimedia.org/wiki/File:" + commonsPath(p.file)
+      });
+    }
+    if (p.wiki) {
+      if (photoCache[p.wiki]) return cb(photoCache[p.wiki]);
+      fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(p.wiki))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.thumbnail) return cb(null);
+          var res = {
+            src: d.thumbnail.source.replace(/\/\d+px-/, "/640px-"),
+            fallback: d.thumbnail.source,
+            href: (d.content_urls && d.content_urls.mobile && d.content_urls.mobile.page) ||
+              "https://en.wikipedia.org/wiki/" + encodeURIComponent(p.wiki)
+          };
+          photoCache[p.wiki] = res;
+          try { localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(photoCache)); } catch (e) { /* ignore */ }
+          cb(res);
+        })
+        .catch(function () { cb(null); });
+      return;
+    }
+    cb(null);
+  }
+
+  function buildFigure(s, cssClass) {
+    var fig = document.createElement("figure");
+    fig.className = cssClass;
+    fig.hidden = true;
+    getPhoto(s, function (ph) {
+      if (!ph) return;
+      var a = document.createElement("a");
+      a.href = ph.href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      var img = document.createElement("img");
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.alt = "Beispielfoto: " + s.name;
+      img.src = ph.src;
+      img.onerror = function () {
+        if (ph.fallback && img.src !== ph.fallback) { img.src = ph.fallback; }
+        else { fig.hidden = true; }
+      };
+      a.appendChild(img);
+      var cap = document.createElement("figcaption");
+      cap.textContent = "So sieht's aus · Foto: Wikimedia Commons";
+      fig.appendChild(a);
+      fig.appendChild(cap);
+      fig.hidden = false;
+    });
+    return fig;
+  }
+
   // ---------- Liste ----------
   function renderList() {
     var list = document.getElementById("spots");
@@ -65,6 +133,7 @@
       body.querySelector(".spot__tip").textContent = s.tip;
       body.querySelector("a").href = navUrl(s);
       body.querySelector('[data-action="show"]').addEventListener("click", function () { showOnMap(s); });
+      body.insertBefore(buildFigure(s, "spot__photo"), body.querySelector(".spot__tip"));
 
       li.appendChild(label);
       li.appendChild(body);
@@ -211,6 +280,7 @@
           btn.textContent = next ? "✓ Erledigt – rückgängig" : "Als fotografiert markieren";
         });
         wrap.appendChild(h);
+        wrap.appendChild(buildFigure(s, "info__photo"));
         wrap.appendChild(p);
         wrap.appendChild(btn);
         info.setContent(wrap);

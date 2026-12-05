@@ -180,6 +180,25 @@ body {
   padding: 2px 8px;
   border-radius: 99px;
 }
+.spot__photo,
+.info__photo { margin: 10px 0 0; }
+.spot__photo[hidden],
+.info__photo[hidden] { display: none; }
+.spot__photo img,
+.info__photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #E3E6EF;
+  border-bottom: 4px solid var(--red);
+}
+.spot.is-done .spot__photo img { filter: grayscale(0.6); }
+.spot__photo figcaption,
+.info__photo figcaption { font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
+.info__photo img { aspect-ratio: 4 / 3; }
+
 .spot__tip { margin: 6px 0 8px; font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
 .spot__links { display: flex; gap: 16px; }
 .link {

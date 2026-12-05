@@ -1,7 +1,9 @@
 // Fotospots in Laufreihenfolge. "time" = ungefähre Ankunftszeit ab Start (h:mm).
+// "photo": entweder eine Wikimedia-Commons-Datei (file) oder ein englischer Wikipedia-Artikel (wiki), dessen Titelbild geladen wird.
 window.SPOTS = [
   {
     id: "victoria",
+    photo: { file: "Victoria_Bus_and_Railway_Station.jpg" },
     name: "Victoria Station",
     time: "0:00",
     lat: 51.4952, lng: -0.1441,
@@ -9,6 +11,7 @@ window.SPOTS = [
   },
   {
     id: "buckingham",
+    photo: { file: "Buckingham_Palace_London_Morning_2020_01_(cropped).jpg" },
     name: "Buckingham Palace & Victoria Memorial",
     time: "0:15",
     lat: 51.5018, lng: -0.1406,
@@ -16,6 +19,7 @@ window.SPOTS = [
   },
   {
     id: "stjames",
+    photo: { file: "St_James's_Park_Lake_–_East_from_the_Blue_Bridge_-_2012-10-06.jpg" },
     name: "St James's Park – Blue Bridge",
     time: "0:40",
     lat: 51.5030, lng: -0.1347,
@@ -23,6 +27,7 @@ window.SPOTS = [
   },
   {
     id: "horseguards",
+    photo: { wiki: "Horse_Guards_(building)" },
     name: "Horse Guards Parade",
     time: "1:00",
     lat: 51.5046, lng: -0.1293,
@@ -30,6 +35,7 @@ window.SPOTS = [
   },
   {
     id: "trafalgar",
+    photo: { file: "Trafalgar_Square,_London_2_-_Jun_2009.jpg" },
     name: "Trafalgar Square",
     time: "1:15",
     lat: 51.5080, lng: -0.1281,
@@ -37,6 +43,7 @@ window.SPOTS = [
   },
   {
     id: "phonebox",
+    photo: { wiki: "Red_telephone_box" },
     name: "Rote Telefonzellen mit Big Ben",
     time: "1:35",
     lat: 51.5009, lng: -0.1272,
@@ -44,6 +51,7 @@ window.SPOTS = [
   },
   {
     id: "westminster",
+    photo: { file: "Palace_of_Westminster_as_seen_from_Westminster_Bridge.jpg" },
     name: "Westminster Bridge – Big Ben & Parliament",
     time: "1:45",
     lat: 51.5008, lng: -0.1219,
@@ -51,6 +59,7 @@ window.SPOTS = [
   },
   {
     id: "eye",
+    photo: { file: "London-Eye-2009.JPG" },
     name: "London Eye",
     time: "1:55",
     lat: 51.5033, lng: -0.1196,
@@ -58,6 +67,7 @@ window.SPOTS = [
   },
   {
     id: "jubilee",
+    photo: { file: "Hungerford_Bridge,_River_Thames,_London,_England.jpg" },
     name: "Golden Jubilee Bridges",
     time: "2:10",
     lat: 51.5068, lng: -0.1205,
@@ -65,6 +75,7 @@ window.SPOTS = [
   },
   {
     id: "southbank",
+    photo: { wiki: "Gabriel's_Wharf" },
     name: "South Bank & Gabriel's Wharf",
     time: "2:25",
     lat: 51.5078, lng: -0.1106,
@@ -72,6 +83,7 @@ window.SPOTS = [
   },
   {
     id: "millennium",
+    photo: { wiki: "Millennium_Bridge,_London" },
     name: "Millennium Bridge & Tate Modern",
     time: "2:50",
     lat: 51.5087, lng: -0.0988,
@@ -79,6 +91,7 @@ window.SPOTS = [
   },
   {
     id: "stpauls",
+    photo: { wiki: "St_Paul's_Cathedral" },
     name: "St Paul's Cathedral",
     time: "3:05",
     lat: 51.5138, lng: -0.0984,
@@ -86,6 +99,7 @@ window.SPOTS = [
   },
   {
     id: "leadenhall",
+    photo: { file: "Leadenhall_Market_In_London_-_Feb_2006_rotated.jpg" },
     name: "Leadenhall Market",
     time: "3:25",
     lat: 51.5128, lng: -0.0835,
@@ -93,6 +107,7 @@ window.SPOTS = [
   },
   {
     id: "tower",
+    photo: { wiki: "Tower_of_London" },
     name: "Tower of London",
     time: "3:40",
     lat: 51.5081, lng: -0.0759,
@@ -100,6 +115,7 @@ window.SPOTS = [
   },
   {
     id: "towerbridge",
+    photo: { file: "Tower_Bridge_at_Dawn.jpg" },
     name: "Tower Bridge",
     time: "3:55",
     lat: 51.5055, lng: -0.0754,
